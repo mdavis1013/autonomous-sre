@@ -59,6 +59,15 @@ services:
     networks:
       - sre-network
 
+  dashboard-api:
+    build: ./dashboard-api
+    ports:
+      - "8080:8080"
+    depends_on:
+      - kafka
+    networks:
+      - sre-network
+
 networks:
   sre-network:
     driver: bridge

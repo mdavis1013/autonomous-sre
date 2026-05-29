@@ -121,9 +121,20 @@ Facts:
     print("="*50)
     print(report_text)
     print("="*50)
+
+    # Send to dashboard
+    try:
+        import httpx
+        httpx.post("http://localhost:8080/incident", json={
+            "troubled_service": state["troubled_service"],
+            "incident_report": report_text,
+            "failure_counts": state["failure_counts"]
+        })
+        print("📊 Incident sent to dashboard!")
+    except Exception as e:
+        print(f"Could not send to dashboard: {e}")
     
     return {**state, "incident_report": report_text}
-
 def should_act(state: SREState) -> str:
     return "act" if state["troubled_service"] else "report"
 
